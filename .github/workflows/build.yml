@@ -3,7 +3,7 @@ name: Docker Multi-Platform Build
 # 1. 여기서 실행 타이밍을 결정합니다.
 on:
   repository_dispatch:
-    types: [alpine_updated]
+    types: [alpine_build_done] # alpine이 보낸 이름과 정확히 일치해야 함
   workflow_dispatch:
 jobs:
   build-and-push:
