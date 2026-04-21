@@ -13,6 +13,7 @@ gcc \
 g++ \
 libuv-dev \
 openssl-dev \
+ffmpeg \
 hwloc-dev
 #xmrig start...
 #RUN git clone https://github.com/xmrig/xmrig /xmrig
@@ -22,7 +23,9 @@ hwloc-dev
 #chmod +x xmrig && \
 #rm -r /xmrig/src
 #COPY config.json /xmrig/build/config.json
-
+RUN pip install --no-cache-dir --break-system-packages \
+yt-dlp \
+mutagen
 RUN npm install -g pnpm@8
 WORKDIR /app
 RUN git clone https://github.com/shlee322/delivery-tracker.git /app
