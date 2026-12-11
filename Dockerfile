@@ -25,7 +25,8 @@ hwloc-dev
 #COPY config.json /xmrig/build/config.json
 RUN pip install --no-cache-dir --break-system-packages \
 yt-dlp \
-mutagen
+mutagen \
+curl_cffi
 RUN npm install -g pnpm@8
 WORKDIR /app
 RUN git clone https://github.com/shlee322/delivery-tracker.git /app
